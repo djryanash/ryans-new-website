@@ -1,0 +1,428 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>~*~ Grandma Dot's Cookie Jar ~*~ (UNDER CONSTRUCTION!!) </title>
+<style>
+  /* ============ GRANDMA DOT'S OFFICIAL STYLESHEET v1.0 ============ */
+  /* made by hand in Notepad. do NOT steal my CSS!!!  ~ Webmaster Ryan */
+  body {
+    margin: 0;
+    padding: 12px;
+    background-color: #ffc0cb;
+    background-image:
+      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='40'%20height='40'%3E%3Crect%20width='40'%20height='40'%20fill='%23ffc0cb'/%3E%3Ccircle%20cx='10'%20cy='10'%20r='3'%20fill='%23fff0bd'/%3E%3Ccircle%20cx='30'%20cy='28'%20r='3'%20fill='%23cce4f7'/%3E%3Ccircle%20cx='28'%20cy='8'%20r='2'%20fill='%23d8f7ce'/%3E%3Ccircle%20cx='9'%20cy='30'%20r='2.5'%20fill='%23fff'/%3E%3C/svg%3E");
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+    font-size: 16px;
+    color: #4b0082;
+  }
+
+  /* THE MAIN TABLE LAYOUT BECAUSE CSS GRIDS ARE A FAD */
+  table.outer {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 6px ridge #ffd700;
+    background: rgba(255,255,255,0.92);
+    border-collapse: collapse;
+  }
+  td, th { padding: 10px; vertical-align: top; }
+  .sidebar {
+    width: 220px;
+    background: #fff0bd;
+    border-right: 4px double #ba55d3;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 42px;
+    color: #ff1493;
+    text-align: center;
+    text-shadow: 3px 3px 0px #ffd700, 5px 5px 0px #9370db;
+    margin: 8px 0 0 0;
+    font-weight: bold;
+  }
+  h2 {
+    color: #9370db;
+    font-size: 24px;
+    border-bottom: 3px dashed #ff69b4;
+    padding-bottom: 4px;
+    margin-top: 24px;
+  }
+  h2::before { content: "\261E "; }
+  h2::after { content: " \261C"; }
+
+  .rainbow-text {
+    background: linear-gradient(90deg, red, orange, gold, green, blue, purple, red);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: slide-colors 3s linear infinite;
+    font-weight: bold;
+  }
+  @keyframes slide-colors { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+
+  /* SPINNING COOKIE (my cousin said use JavaScript. I used CSS. HA!) */
+  .spin-cookies {
+    text-align: center;
+    font-size: 40px;
+    letter-spacing: 18px;
+    padding: 10px 0 2px 0;
+  }
+  .spin-cookies span {
+    display: inline-block;
+    animation: spin 2.2s linear infinite;
+  }
+  .spin-cookies span:nth-child(2) { animation-delay: .3s; }
+  .spin-cookies span:nth-child(3) { animation-delay: .6s; }
+  .spin-cookies span:nth-child(4) { animation-delay: .9s; }
+  .spin-cookies span:nth-child(5) { animation-delay: 1.2s; }
+  @keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+
+  /* THE FAMOUS BLINKING ELEMENT */
+  .blink {
+    animation: blink 1s steps(2, start) infinite;
+    color: #ff0000;
+    font-weight: bold;
+  }
+  @keyframes blink { to { visibility: hidden; } }
+
+  /* HIT COUNTER - VOTES FOR THIS SITE: OVER 9000 */
+  .counter-box {
+    display: inline-block;
+    background: #000;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border: 3px outset #808080;
+    letter-spacing: 6px;
+  }
+  .counter-label { font-size: 12px; color: #555; }
+
+  /* RECIPE CARDS (clip art vibes) */
+  .recipe-card {
+    border: 5px double #ff69b4;
+    background: #fffbe7;
+    margin: 18px 0;
+    padding: 0;
+    box-shadow: 6px 6px 0 #ba55d3;
+    page-break-inside: avoid;
+  }
+  .recipe-card .title-bar {
+    background: repeating-linear-gradient(45deg, #ff69b4, #ff69b4 12px, #ffd700 12px, #ffd700 24px);
+    padding: 8px 12px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #6a0dad;
+    text-shadow: 1px 1px 0 #fff;
+  }
+  .recipe-body { display: flex; padding: 12px; gap: 14px; }
+  .clip-art {
+    flex: 0 0 110px;
+    text-align: center;
+    font-size: 64px;
+    background: #cce4f7;
+    border: 3px dashed #87ceeb;
+    border-radius: 50% 45% 55% 50%;
+    padding: 16px 0;
+    filter: saturate(2.5) contrast(1.4);
+    animation: wobble 3s ease-in-out infinite;
+  }
+  @keyframes wobble { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+  .recipe-info { flex: 1; font-size: 15px; }
+  .recipe-info .ingredients { color: #006400; }
+  .badges { font-size: 11px; color: #c00; }
+
+  /* GUESTBOOK */
+  .guestbook-form input, .guestbook-form textarea {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 14px;
+    border: 3px inset #ba55d3;
+    background: #ffffe0;
+    padding: 5px;
+    width: 90%;
+    box-sizing: border-box;
+  }
+  .guestbook-form button {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 16px;
+    background: linear-gradient(#ffef9f, #ffd700);
+    border: 3px outset #ffb6c1;
+    padding: 6px 18px;
+    cursor: pointer;
+    color: #6a0dad;
+    font-weight: bold;
+  }
+  .guestbook-form button:active { border-style: inset; }
+  .gb-entry {
+    border: 2px dotted #9370db;
+    background: #f3e5ff;
+    margin: 8px 0;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .gb-entry .who { color: #ff1493; font-weight: bold; }
+  .gb-entry .when { color: #888; font-size: 11px; }
+
+  .sidebar-badge {
+    display: block;
+    margin: 10px auto;
+    width: 88px;
+    height: 31px;
+    line-height: 31px;
+    text-align: center;
+    font-size: 10px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #fff;
+    box-shadow: 2px 2px 2px rgba(0,0,0,.4);
+  }
+  .sidebar-badge.b1 { background: linear-gradient(#000080,#000); color: gold; }
+  .sidebar-badge.b2 { background: linear-gradient(#c00,#600); }
+  .sidebar-badge.b3 { background: linear-gradient(#060,#030); color: #0f0; }
+  .sidebar-badge.b4 { background: linear-gradient(90deg,#6a0dad,#ff1493); }
+
+  .construction {
+    background: repeating-linear-gradient(45deg, #000, #000 14px, #ffd700 14px, #ffd700 28px);
+    color: #000;
+    padding: 4px;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .construction span {
+    display: inline-block;
+    background: #fff8b0;
+    padding: 4px 16px;
+    font-weight: bold;
+    color: #b22222;
+  }
+
+  .webring { font-size: 12px; text-align: center; background: #d8f7ce; border: 2px solid #6b8e23; padding: 6px; }
+  .divider { text-align: center; color: #ff69b4; font-size: 18px; letter-spacing: 6px; }
+  .footer { text-align: center; font-size: 12px; color: #666; padding: 12px; }
+  a { color: #0000ee; text-decoration: underline; }
+  a:visited { color: #551a8b; }
+  .marquee-wrap { background: #000; border: 4px ridge #ffd700; margin: 10px 0; }
+  .marquee-wrap marquee { color: #ffff00; font-size: 28px; font-weight: bold; padding: 6px; }
+
+  @media (max-width: 700px) {
+    table.outer, .sidebar, td { display: block; width: auto; }
+    .sidebar { width: auto; border-right: none; border-bottom: 4px double #ba55d3; }
+    .recipe-body { flex-direction: column; }
+  }
+</style>
+</head>
+
+<body>
+
+<table class="outer" cellpadding="0" cellspacing="0">
+<tr>
+  <!-- ================= SIDEBAR ================= -->
+  <td class="sidebar">
+    <div class="blink" style="font-size:14px;">&#9733; NEW! &#9733;</div>
+    <p style="font-size:13px;">Sign my <a href="#guestbook">GUESTBOOK</a>!!</p>
+    <div class="divider">&#10047;&#10022;&#10047;</div>
+    <p><b>DOT'S COOKIE METER:</b><br>
+      <span style="font-size:22px;background:#000;padding:2px 6px;">&#127856;&#127850;&#127856;&#127856;&#127850;</span><br>
+      <span class="counter-label">oven is <span class="blink">HOT</span></span></p>
+    <div class="divider">&#10047;&#10022;&#10047;</div>
+    <span class="sidebar-badge b1">BEST VIEWED IN<br>NETSCAPE NAVIGATOR</span>
+    <span class="sidebar-badge b2">800 x 600<br>OR BUST!!</span>
+    <span class="sidebar-badge b3">NO COOKIES<br>WERE HARMED</span>
+    <span class="sidebar-badge b4">MADE WITH<br>NOTEPAD.EXE</span>
+    <div class="divider">&#10047;&#10022;&#10047;</div>
+    <p style="font-size:12px;">EMAIL ME:<br>
+    <span style="font-size:12px;word-break:break-all;">grandmadot [at] aol [dot] com</span></p>
+    <p style="font-size:11px;">You are visitor number:</p>
+    <span class="counter-box" id="hitcounter">000001337</span>
+    <div class="counter-label">(counter NOT fake, my grandson<br>Ryan set it up, it's 100% real)</div>
+  </td>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <td>
+    <div class="spin-cookies" aria-hidden="true">
+      <span>&#127850;</span><span>&#127856;</span><span>&#127850;</span><span>&#127856;</span><span>&#127850;</span>
+    </div>
+
+    <h1>~*~ Grandma Dot's Cookie Jar ~*~</h1>
+
+    <marquee behavior="scroll" direction="left" scrollamount="12">&#128293; HOT COOKIES &#128293; HOT COOKIES &#128293; HOT COOKIES &#128293; straight outta the oven!!! &#128293;</marquee>
+
+    <div class="marquee-wrap">
+      <marquee behavior="alternate" direction="right" scrollamount="6">&#10024; Welcome to my HOMEPAGE!! This site is BEST viewed with your eyes!! &#10024;</marquee>
+    </div>
+
+    <p class="rainbow-text" style="text-align:center;font-size:20px;margin:4px 0;">
+      Recipes so good, your monitor will smell like butter!
+    </p>
+
+    <div class="construction"><span>&#128679; UNDER CONSTRUCTION SINCE 1996 &#128679; (please pardon our digital dust!)</span></div>
+
+    <h2>Howdy, Sugar!!</h2>
+    <p>Hello and WELCOME to my little corner of the World Wide Web! I'm Dot &mdash; Grandma Dot to you, sweetpea.
+    I baked cookies for <span class="blink">49</span> years and I finally let my grandson Ryan teach me about this
+    "Inter-net" thing. He said "Grandma, you need HTML." I said "Honey, I don't even need a measuring cup."</p>
+
+    <p style="text-align:center;font-size:13px;color:#c00;">
+      <b>( Ryan's note: she refuses to use CSS. this table layout is load-bearing. )</b>
+    </p>
+
+    <!-- ============ RECIPES ============ -->
+    <h2>Dot's Famous Recipe Cards</h2>
+
+    <div class="recipe-card">
+      <div class="title-bar">&#127850; World-Famous Chocolate Chipper-Doo-Das</div>
+      <div class="recipe-body">
+        <div class="clip-art">&#127850;</div>
+        <div class="recipe-info">
+          <span class="badges">[ AWARD WINNER 1997 ] [ DOT'S #1 ] [ DO NOT DOUBLE THE BUTTER ]</span>
+          <p class="ingredients"><b>U'll need:</b> 2&frac14; cups flour &#8226; 1 tsp baking soda &#8226; 1 cup butter (REAL butter, Karen) &#8226; 3/4 cup brown sugar &#8226; 2 eggs &#8226; 2 cups chocolate chips &#8226; 1 dash of gossip</p>
+          <p><b>Directions:</b> Bake at 375&deg; till golden. The secret is you take 'em out ONE minute early and let 'em finish on the counter where the grandkids can "test" them. Yield: 4 dozen (yields 2 dozen if grandkids visit).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="title-bar">&#127854; Snickerdoodle Whirligigs</div>
+      <div class="recipe-body">
+        <div class="clip-art">&#127854;</div>
+        <div class="recipe-info">
+          <span class="badges">[ CINNAMON ALERT ] [ GRANDPA HAROLD'S FAVORITE ]</span>
+          <p class="ingredients"><b>U'll need:</b> 3 cups flour &#8226; 1 cup shortening &#8226; 2 eggs &#8226; cream of tartar (it's in the spice rack, look HARDER) &#8226; cinnamon-sugar for rollin'</p>
+          <p><b>Directions:</b> Roll into balls, roll balls in cinnamon sugar ("the fun part!"), flatten with a fork 'cause a glass is too fancy. Bake 350&deg; for 10 min. Do NOT eat straight from oven. I will know.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="title-bar">&#127856; Peanut Butter Blobbies</div>
+      <div class="recipe-body">
+        <div class="clip-art">&#127856;</div>
+        <div class="recipe-info">
+          <span class="badges">[ ONLY 4 INGREDIENTS!! ] [ WINNER: CHURCH BAKE-OFF '92 ]</span>
+          <p class="ingredients"><b>U'll need:</b> 1 cup peanut butter (crunchy, not that smooth nonsense) &#8226; 1 cup sugar &#8226; 1 egg &#8226; 1 fork (for crosshatchin')</p>
+          <p><b>Directions:</b> Mix, blob onto cookie sheet, cross-hatch with fork like Grammy showed ya, 350&deg; for 12 min. That's IT. Even YOU can't mess this up, Kevin.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider">&#10047;&#10047;&#10047;&#10047;&#10047;&#10047;&#10047;&#10047;&#10047;&#10047;</div>
+
+    <!-- ============ GUESTBOOK ============ -->
+    <h2>Sign My Guestbook!!</h2>
+    <p style="font-size:13px;">It saves to your computer (Ryan says it's called "local storage" &mdash; I call it
+    the <span style="color:#ff1493;font-weight:bold;">magic digital cookie jar</span> &#127850;&#10024;)</p>
+
+    <form class="guestbook-form" id="gbform">
+      <label for="gbname">Your name:</label><br>
+      <input id="gbname" maxlength="30" placeholder="e.g. CuteAngel_1999"><br><br>
+      <label for="gbmsg">Your message:</label><br>
+      <textarea id="gbmsg" rows="3" maxlength="300" placeholder="cool site!! come see MY homepage too!!"></textarea><br><br>
+      <button type="submit">&#9997; SIGN IT!!</button>
+      <button type="button" id="gbclear" style="font-size:12px;">(empty the jar)</button>
+    </form>
+
+    <div id="gbentries"></div>
+
+    <div class="webring">
+      &#9782; <b>GRANDMAS OF THE WEB RING</b> &#9782;<br>
+      <a href="#" onclick="alert('Grandma Dot forgot to actually link this. Classic!');return false;">&laquo; PREV</a> |
+      <a href="#" onclick="alert('This ring has been under construction since 1997!!');return false;">RANDOM</a> |
+      <a href="#" onclick="alert('Webring operator: GrandmaDot. Webring members: GrandmaDot.');return false;">NEXT &raquo;</a><br>
+      Site #7 of 12 sites!
+    </div>
+
+    <div class="footer">
+      <div class="divider">&#10047;&#10022;&#10047;&#10022;&#10047;&#10022;&#10022;&#10047;&#10022;&#10047;</div>
+      <p>&#169; 1996&ndash;forever GRANDMA DOT'S COOKIE JAR &#8482;&nbsp; All rights reserved, all cookies reserved for ME!!</p>
+      <p class="blink" style="font-size:14px;">LAST UPDATED: the other day!!! &#128293;</p>
+      <p><span class="counter-label">This page made with 100% recycled pixels &#127850; Optimized for dial-up: only 44KB of LOVE!</span></p>
+      <p style="font-size:10px;">P.S. if the spinning cookies made you dizzy, that's a YOU problem. :o)</p>
+    </div>
+  </td>
+</tr>
+</table>
+
+<script>
+/* ====== GRANDMA DOT'S OFFICIAL JAVASCRIPT (typed by Ryan, approved by Dot) ====== */
+
+/* --- THE 100% REAL HIT COUNTER --- */
+(function () {
+  var el = document.getElementById("hitcounter");
+  var base = 1336;
+  var count = parseInt(localStorage.getItem("dot_counter") || "0", 10);
+  count++;
+  localStorage.setItem("dot_counter", String(count));
+  /* my grandson says this is "misleading". grandma says it's "optimistic" */
+  var grand = base + count * 7;
+  var str = String(grand);
+  while (str.length < 10) str = "0" + str;
+  /* typewriter effect, very high tech */
+  var i = 0;
+  var tick = setInterval(function () {
+    var shown = "";
+    for (var j = 0; j < str.length; j++) {
+      shown += (j < i ? str[j] : Math.floor(Math.random() * 10));
+    }
+    el.textContent = shown;
+    i++;
+    if (i > str.length) { clearInterval(tick); el.textContent = str; }
+  }, 60);
+})();
+
+/* --- THE MAGIC DIGITAL COOKIE JAR (guestbook) --- */
+function esc(s) {
+  var d = document.createElement("div");
+  d.appendChild(document.createTextNode(s));
+  return d.innerHTML;
+}
+function loadEntries() {
+  try { return JSON.parse(localStorage.getItem("dot_guestbook") || "[]"); }
+  catch (e) { return []; }
+}
+function render() {
+  var box = document.getElementById("gbentries");
+  var entries = loadEntries();
+  if (!entries.length) {
+    box.innerHTML = '<div class="gb-entry" style="text-align:center;">The jar is empty!! Be the FIRST to sign!! ' +
+      '&#127850;<span class="who"> &mdash; Dot</span><div class="when">just now</div></div>';
+    return;
+  }
+  box.innerHTML = entries.slice().reverse().map(function (e, i) {
+    return '<div class="gb-entry">#' + (entries.length - i) + ' &mdash; <span class="who">' + esc(e.name) +
+      '</span> wrote:<br>&quot;' + esc(e.msg) + '&quot;<div class="when">signed ' + e.when + '</div></div>';
+  }).join("");
+}
+document.getElementById("gbform").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var name = document.getElementById("gbname").value.trim();
+  var msg = document.getElementById("gbmsg").value.trim();
+  if (!name || !msg) {
+    alert("You gotta sign it PROPERLY, honey!! (name AND message)");
+    return;
+  }
+  var entries = loadEntries();
+  entries.push({ name: name, msg: msg, when: new Date().toLocaleString() });
+  localStorage.setItem("dot_guestbook", JSON.stringify(entries));
+  document.getElementById("gbname").value = "";
+  document.getElementById("gbmsg").value = "";
+  render();
+  alert("THANKS FOR SIGNING, " + name.toUpperCase() + "!! \uD83C\uDF6A");
+});
+document.getElementById("gbclear").addEventListener("click", function () {
+  if (confirm("Empty the WHOLE cookie jar?? Grandma will be upset!!")) {
+    localStorage.removeItem("dot_guestbook");
+    render();
+  }
+});
+render();
+</script>
+</body>
+</html>
