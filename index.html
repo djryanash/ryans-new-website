@@ -3,119 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weekend Atlas — Small adventures, close to home.</title>
-<meta name="description" content="Find small, nearby adventures for your free afternoon or weekend.">
+<title>Nightjar — Pocket field recorders for the curious ear</title>
+<meta name="description" content="Nightjar builds pocket field recorders. The world is worth listening to.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<a class="skip-link" href="#explore-view">Skip to activities</a>
+<a class="skip-link" href="#recorders">Skip to content</a>
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="#" id="brand-link">
-      <svg class="brand-mark" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <path d="M15.5 8.5l-2.2 5-5 2.2 2.2-5z" fill="currentColor"/>
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+        <path d="M12 2a10 10 0 0 1 10 10" fill="none" stroke="var(--sunset)" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
-      <span class="brand-text">
-        <span class="brand-name">Weekend Atlas</span>
-        <span class="brand-tagline">Small adventures, close to home.</span>
-      </span>
+      <span class="brand-name">Nightjar</span>
     </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <button type="button" class="nav-link" data-nav="explore" aria-current="page">Explore</button>
-      <button type="button" class="nav-link" data-nav="saved">Saved</button>
-      <button type="button" class="btn btn-accent" id="surprise-btn">Surprise me</button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#recorders">Recorders</a>
+      <a href="#features">Why Nightjar</a>
+      <a href="#notes">Field notes</a>
+      <a href="#signup" class="nav-cta">Reserve one</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="intro" id="intro-view" aria-labelledby="intro-heading">
-    <div class="intro-panel">
-      <p class="eyebrow">For free afternoons and open weekends</p>
-      <h1 id="intro-heading">Make this weekend feel a little bigger.</h1>
-      <p class="intro-copy">
-        Small, easy ideas for nearby adventures — a river walk at sunrise, a used
-        bookstore you have never entered, bread that takes all afternoon and is worth it.
-        No accounts, no planning spreadsheets. Just pick something and go.
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow">Pocket field recorders, made in small batches</p>
+      <h1 id="hero-heading">The world is<br>worth <em>listening</em> to.</h1>
+      <p class="hero-copy">
+        Nightjar recorders are small, patient machines for capturing the sound
+        of things: rain on canvas, a kitchen at 6am, your grandmother telling
+        the same story again. Press record. Stay a while.
       </p>
-      <button type="button" class="btn btn-dark btn-large" id="cta-find">Find an idea</button>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="#recorders">See the recorders</a>
+        <a class="btn btn-ghost" href="#notes">Read field notes</a>
+      </div>
+      <p class="hero-hint">Move your cursor — the waveform is listening too.</p>
     </div>
   </section>
 
-  <section class="explore" id="explore-view" aria-labelledby="explore-heading">
+  <!-- ============ SOUND TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track">
+      <span>rain on canvas</span><span class="dot"></span>
+      <span>cicadas at dusk</span><span class="dot"></span>
+      <span>the sea at 4am</span><span class="dot"></span>
+      <span>a kettle rising</span><span class="dot"></span>
+      <span>crows arguing</span><span class="dot"></span>
+      <span>old floorboards</span><span class="dot"></span>
+      <span>trains going away</span><span class="dot"></span>
+      <span>a quiet library</span><span class="dot"></span>
+      <span>the first swifts</span><span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="manifesto" aria-labelledby="manifesto-heading">
+    <h2 id="manifesto-heading" class="visually-hidden">Our belief</h2>
+    <blockquote>
+      <p>
+        We started Nightjar after recording one hour of evening birdsong in a
+        backyard with a phone, badly, and realizing how much of a place lives
+        in its sound. A good recorder changes how you walk through a city.
+        You start arriving earlier. You start leaving later.
+      </p>
+      <cite>— The Nightjar workshop</cite>
+    </blockquote>
+  </section>
+
+  <!-- ============ RECORDERS ============ -->
+  <section class="recordings-on" id="recorders" aria-labelledby="recorders-heading">
     <div class="section-head">
-      <h2 id="explore-heading">Explore ideas</h2>
-      <p>Search or filter by mood, time, and budget — results update as you type.</p>
+      <p class="eyebrow">Three machines</p>
+      <h2 id="recorders-heading">Choose how you listen</h2>
+      <p class="section-sub">Each one ships with a field case, a wind muff, and a short guide we call <em>The Patience Manual</em>.</p>
     </div>
 
-    <div class="controls">
-      <div class="control control-search">
-        <label for="search-input">Search</label>
-        <input type="search" id="search-input" placeholder="Try “market”, “sunrise”, or “library”…">
-      </div>
+    <div class="product-grid">
+      <article class="product">
+        <div class="product-glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="64" height="64"><rect x="14" y="8" width="20" height="32" rx="4"/><circle cx="24" cy="18" r="5"/><path d="M20 30h8M20 34h8"/></svg>
+        </div>
+        <h3>Sparrow</h3>
+        <p class="product-tag">The every-carry. Fits anywhere you keep your keys.</p>
+        <ul>
+          <li>One-hand record switch</li>
+          <li>12-hour battery</li>
+          <li>Built-in mics, gentle noise floor</li>
+        </ul>
+        <p class="price"><span class="price-num">$148</span> <span class="price-note">· ships in 2 weeks</span></p>
+      </article>
 
-      <div class="control">
-        <label for="filter-type">Activity type</label>
-        <select id="filter-type" data-filter="type">
-          <option value="all">All types</option>
-          <option value="outdoors">Outdoors</option>
-          <option value="food">Food &amp; drink</option>
-          <option value="arts">Arts &amp; culture</option>
-          <option value="slow">Slow day</option>
-        </select>
-      </div>
+      <article class="product product-featured">
+        <p class="product-flag">Most loved</p>
+        <div class="product-glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="64" height="64"><rect x="12" y="8" width="24" height="32" rx="4"/><circle cx="24" cy="16" r="4"/><circle cx="24" cy="26" r="6"/><path d="M19 36h10"/></svg>
+        </div>
+        <h3>Kestrel</h3>
+        <p class="product-tag">The serious companion. Two mics, endless patience.</p>
+        <ul>
+          <li>Adjustable stereo pair, X/Y or A/B</li>
+          <li>24-bit files you can archive forever</li>
+          <li>20-hour battery, weather-sealed</li>
+        </ul>
+        <p class="price"><span class="price-num">$289</span> <span class="price-note">· ships in 2 weeks</span></p>
+      </article>
 
-      <div class="control">
-        <label for="filter-time">Time required</label>
-        <select id="filter-time" data-filter="time">
-          <option value="all">Any time</option>
-          <option value="under-1">Under 1 hour</option>
-          <option value="1-3">1–3 hours</option>
-          <option value="half-day">Half day</option>
-        </select>
-      </div>
-
-      <div class="control">
-        <label for="filter-budget">Budget</label>
-        <select id="filter-budget" data-filter="budget">
-          <option value="all">Any budget</option>
-          <option value="free">Free</option>
-          <option value="under-25">Under $25</option>
-          <option value="25-plus">$25+</option>
-        </select>
-      </div>
-
-      <button type="button" class="btn btn-outline" id="clear-btn" data-clear disabled>Clear filters</button>
+      <article class="product">
+        <div class="product-glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="64" height="64"><path d="M10 40V16l14-8 14 8v24"/><path d="M18 40V28h12v12"/><path d="M24 8v6"/></svg>
+        </div>
+        <h3>Field Kit</h3>
+        <p class="product-tag">Everything a weekend needs, in one waxed case.</p>
+        <ul>
+          <li>A Kestrel plus tripod and spare cards</li>
+          <li>Foam wind muffs for weather</li>
+          <li>Laminated listening prompts</li>
+        </ul>
+        <p class="price"><span class="price-num">$392</span> <span class="price-note">· ships in 3 weeks</span></p>
+      </article>
     </div>
-
-    <p class="result-count" id="result-count" aria-live="polite"></p>
-
-    <div class="grid" id="explore-grid"></div>
   </section>
 
-  <section class="saved" id="saved-view" aria-labelledby="saved-heading" hidden>
+  <!-- ============ FEATURES ============ -->
+  <section class="feature-grid" id="features" aria-labelledby="features-heading">
     <div class="section-head">
-      <h2 id="saved-heading">Saved ideas</h2>
-      <p>Your shortlist of things to actually do. Saved on this device.</p>
+      <p class="eyebrow">Why Nightjar</p>
+      <h2 id="features-heading">Built like instruments, not gadgets</h2>
     </div>
-    <div class="grid" id="saved-grid"></div>
+
+    <ul class="features">
+      <li>
+        <svg class="feat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h3>Record in one motion</h3>
+        <p>A metal switch you find by feel, even in the dark, even with gloves. Sounds start when the birds do.</p>
+      </li>
+      <li>
+        <svg class="feat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c2-8 5-10 8-10s6 2 8 10"/><path d="M4 17h16" stroke-dasharray="3 3"/></svg>
+        <h3>A floor you can trust</h3>
+        <p>Hiss is the enemy. Our preamps are tuned for quiet rooms and faraway rivers, not for phone calls.</p>
+      </li>
+      <li>
+        <svg class="feat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="9" width="14" height="11" rx="2"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <h3>Locked, really locked</h3>
+        <p>A physical hold slider, because the worst click is the one that ends a two-hour dawn chorus.</p>
+      </li>
+      <li>
+        <svg class="feat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8v8M19 8v8M8 5v14M16 5v14"/></svg>
+        <h3>Files that behave</h3>
+        <p>Plain WAVs, dated folders, no app required. Forty years from now a computer somewhere will open these.</p>
+      </li>
+      <li>
+        <svg class="feat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-6-8-10a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 4-3 7-8 10z"/></svg>
+        <h3>Repairable on purpose</h3>
+        <p>Standard batteries, one screwdriver, a parts drawer we promise to keep open for a decade.</p>
+      </li>
+      <li>
+        <svg class="feat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        <h3>Levels you can see</h3>
+        <p>A small, bright needle meter. Machines keep the numbers; your eyes keep the performance.</p>
+      </li>
+    </ul>
   </section>
+
+  <!-- ============ FIELD NOTES ============ -->
+  <section class="notes" id="notes" aria-labelledby="notes-heading">
+    <div class="section-head">
+      <p class="eyebrow">Field notes</p>
+      <h2 id="notes-heading">What people capture</h2>
+    </div>
+    <div class="note-grid">
+      <figure class="note">
+        <blockquote>“A storm rolls across the harbor at 3am. Two minutes of it plays behind my desk most mornings.”</blockquote>
+        <figcaption>M. Okafor · Hobart</figcaption>
+      </figure>
+      <figure class="note">
+        <blockquote>“My daughter learns frog calls faster than her times tables now. We have forty-one species taped.”</blockquote>
+        <figcaption>R. Villanueva · Pflugerville</figcaption>
+      </figure>
+      <figure class="note">
+        <blockquote>“I recorded my father's workshop for a winter: saw, radio, and him humming badly. Worth every battery.”</blockquote>
+        <figcaption>J. Lindqvist · Malmö</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ SIGNUP ============ -->
+  <section class="signup" id="signup" aria-labelledby="signup-heading">
+    <div class="signup-panel">
+      <h2 id="signup-heading">Get a bird's-eye email when the next batch is ready</h2>
+      <p class="signup-sub">We build a few hundred at a time. One quiet email, no drip campaigns, unsubscribe whenever.</p>
+      <form id="signup-form" novalidate>
+        <label class="visually-hidden" for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        <button type="submit" class="btn btn-amber">Reserve a spot</button>
+      </form>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
-  <p>Weekend Atlas — small adventures, close to home.</p>
+  <div class="footer-inner">
+    <p><span class="brand-name footer-brand">Nightjar</span> · The world is worth listening to.</p>
+    <p class="footer-fine">
+      Nightjar is a portfolio demo: a fictional workshop. No orders are taken
+      and no emails are sent — the form saves a note to your browser only.
+    </p>
+  </div>
 </footer>
 
-<div class="modal-overlay" id="modal-overlay" hidden>
-  <div class="modal" id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="modal-content"></div>
-  </div>
-</div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
